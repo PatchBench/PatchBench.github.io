@@ -34,7 +34,7 @@
 
 <section id="leaderboard" class="section">
   <div class="wrap">
-    {{ section_head("01", "Leaderboard", "Passing the PoC is not the same as fixing the bug.",
+    {{ section_head("Leaderboard",
        "A task counts as solved only when the patch passes security validation on every PoC variant and semantic validation on benign inputs. Each bar ends at the rate an original-PoC-only check would report.") }}
 
     <div class="board" data-board>
@@ -146,7 +146,7 @@
 
 <section id="cost" class="section">
   <div class="wrap">
-    {{ section_head("02", "Cost", "Spending more doesn't buy a better patch.",
+    {{ section_head("Cost",
        "Solved rate against average spend per task. The top agent, Codex + GPT-5.6 Sol, solves 59.2% of tasks at an average of $1.50 per task. Some other agents spend more per task yet solve fewer tasks.") }}
     <figure class="figure">
       {{ legend(charts.cost.legend) }}
@@ -158,7 +158,7 @@
 
 <section id="findings" class="section">
   <div class="wrap">
-    {{ section_head("03", "Findings", "What the leaderboard tells us.") }}
+    {{ section_head("Findings") }}
     <ol class="findings">
       {% for f in bench.findings %}
       <li class="finding">
@@ -174,7 +174,7 @@
 
 <section id="cite" class="section">
   <div class="wrap">
-    {{ section_head("04", "Citation", "Cite PatchBench") }}
+    {{ section_head("Cite") }}
     <div class="cite-block">
       <pre id="bibtex"><code>{{ site.bibtex }}</code></pre>
       <button class="btn btn-small" type="button" data-copy="#bibtex">Copy BibTeX</button>

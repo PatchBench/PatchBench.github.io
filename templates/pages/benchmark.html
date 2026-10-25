@@ -14,7 +14,7 @@
 
 <section id="motivation" class="section">
   <div class="wrap">
-    {{ section_head("01", "Motivation", "Two ways existing benchmarks overstate agents.") }}
+    {{ section_head("Motivation") }}
     <div class="two-col">
       <article class="panel">
         <p class="panel-figure">25%</p>
@@ -41,7 +41,7 @@
 
 <section id="construction" class="section">
   <div class="wrap">
-    {{ section_head("02", "Construction", "Seven steps from a historical bug to a task.",
+    {{ section_head("Construction",
        "Steps 1–3 keep tasks that can't be solved by patching the crash site. Steps 4–5 keep memorized patches from applying. Steps 6–7 make every task verifiable.") }}
     <ol class="steps">
       {% for s in bench.construction %}
@@ -57,7 +57,7 @@
 
 <section id="validation" class="section">
   <div class="wrap">
-    {{ section_head("03", "Validation", "A patch must be secure and correct.",
+    {{ section_head("Validation",
        "Inputs come from directed and undirected fuzzing, then are split into a crashing corpus and a benign corpus. The reference-patched repository is the behavioral oracle.") }}
     <div class="two-col">
       {% for key in ["security", "semantic"] %}
@@ -78,7 +78,7 @@
 
 <section id="comparison" class="section">
   <div class="wrap">
-    {{ section_head("04", "Comparison", "How PatchBench compares with prior benchmarks.") }}
+    {{ section_head("Comparison") }}
     <div class="table-wrap">
       <table class="compare-table">
         <thead>

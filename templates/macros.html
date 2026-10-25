@@ -1,8 +1,7 @@
 {# Shared building blocks. Chart geometry is computed in build.py. #}
 
-{% macro section_head(number, kicker, title, lede=None) %}
+{% macro section_head(title, lede=None) %}
 <header class="section-head">
-  <p class="section-kicker"><span class="section-num">§&thinsp;{{ number }}</span>{{ kicker }}</p>
   <h2 class="section-title">{{ title }}</h2>
   {% if lede %}<p class="section-lede">{{ lede }}</p>{% endif %}
 </header>
