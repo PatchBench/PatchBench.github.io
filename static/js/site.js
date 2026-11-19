@@ -65,7 +65,7 @@
     });
 
     // Lower is better for these columns, so their first click sorts ascending.
-    const ascendingFirst = new Set(["avg_cost", "budget_exhausted"]);
+    const ascendingFirst = new Set(["avg_cost"]);
     const headers = Array.from(board.querySelectorAll("th"));
 
     board.querySelectorAll("th button[data-sort]").forEach((btn) => {
@@ -80,11 +80,17 @@
         th.setAttribute("aria-sort", dir);
 
         // Row attributes are data-<key> with underscores, which dataset keeps as-is.
+        // Rows without a value always go last.
         const sign = dir === "ascending" ? 1 : -1;
+        const value = (r) => parseFloat(r.dataset[key]);
         rows
           .slice()
-          .sort((a, b) => sign * (parseFloat(a.dataset[key]) - parseFloat(b.dataset[key]))
-                          || parseInt(a.dataset.rank, 10) - parseInt(b.dataset.rank, 10))
+          .sort((a, b) => {
+            const x = value(a), y = value(b);
+            if (isNaN(x) !== isNaN(y)) return isNaN(x) ? 1 : -1;
+            return (isNaN(x) ? 0 : sign * (x - y))
+                   || parseInt(a.dataset.rank, 10) - parseInt(b.dataset.rank, 10);
+          })
           .forEach((r) => tbody.appendChild(r));
       });
     });

@@ -40,7 +40,8 @@ def load_yaml(name: str) -> dict:
 # Leaderboard
 # ---------------------------------------------------------------------------
 
-AVERAGED_FIELDS = ("solved", "poc", "security", "semantic", "budget_exhausted")
+AVERAGED_FIELDS = ("solved", "poc")
+NOTE_MARKS = ("†", "‡", "§", "¶")
 
 
 def prepare_leaderboard(board: dict) -> dict:
@@ -52,16 +53,36 @@ def prepare_leaderboard(board: dict) -> dict:
         a.setdefault("url", None)
         a.setdefault("note", None)
         a.setdefault("chart", None)
+        a.setdefault("paper", True)
+    # One footnote per agent note, plus one shared by all entries not in the
+    # paper. Marks follow the order in which the footnotes first appear.
+    notes = [{"id": f"note-{a['rank']}", "text": a["note"], "rank": a["rank"], "agents": [a]}
+             for a in agents if a["note"]]
+    later = [a for a in agents if not a["paper"]]
+    if later:
+        notes.append({"id": "note-later", "text": board["later_note"], "rank": later[0]["rank"], "agents": later})
+    notes.sort(key=lambda n: n["rank"])
+    for a in agents:
+        a["refs"] = []
+    for mark, n in zip(NOTE_MARKS, notes):
+        n["mark"] = mark
+        for a in n["agents"]:
+            a["refs"].append(n)
+        if n["id"] != "note-later":
+            n["agents"][0]["note_ref"] = n   # the agent's own note, also marked on its cost
 
-    n = len(agents)
-    average = {k: sum(a[k] for a in agents) / n for k in AVERAGED_FIELDS}
+    # The headline PoC-only inflation covers the paper's agents only, so it keeps
+    # matching the number quoted from the paper.
+    paper = [a for a in agents if a["paper"]]
+    average = {k: sum(a[k] for a in paper) / len(paper) for k in AVERAGED_FIELDS}
 
     return {
         "agents": agents,
         "average": average,
-        "count": n,
+        "count": len(agents),
+        "paper_count": len(paper),
         "inflation": average["poc"] / average["solved"],
-        "notes": [a for a in agents if a["note"]],
+        "notes": notes,
     }
 
 
@@ -84,7 +105,7 @@ def _ticks(lo: float, hi: float, step: float) -> list[float]:
 def cost_scatter(agents: list[dict]) -> dict:
     """Solved rate vs. average cost per task, with a broken x-axis so the
     $20-budget Atlantis outlier fits without squashing everyone else."""
-    width, height = 960, 570
+    width, height = 960, 701
     left, right, top, bottom = 56, 24, 16, 56
     plot_w, plot_h = width - left - right, height - top - bottom
     gap, outlier_w = 30, 84
@@ -94,7 +115,7 @@ def cost_scatter(agents: list[dict]) -> dict:
         (0.0, 2.6, 0.0, 0.5, left, plot_w - gap - outlier_w),
         (15.6, 17.0, 16.0, 1.0, left + plot_w - outlier_w, outlier_w),  # starts before $16 to leave room after the break
     ]
-    y_lo, y_hi = 27.0, 65.0
+    y_lo, y_hi = 27.0, 75.0
 
     def sx(v: float) -> float:
         for lo, hi, _, _, x0, w in segments:
@@ -110,7 +131,7 @@ def cost_scatter(agents: list[dict]) -> dict:
         for t in _ticks(t0, hi, step):
             x_ticks.append({"x": sx(t), "label": f"${t:g}"})
 
-    y_ticks = [{"y": sy(t), "label": f"{t:g}%"} for t in _ticks(30, 60, 10)]
+    y_ticks = [{"y": sy(t), "label": f"{t:g}%"} for t in _ticks(30, 70, 10)]
 
     offsets = {  # label placement relative to the point: dx, dy, anchor
         "right": (10, 4, "start"),

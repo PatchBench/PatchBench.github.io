@@ -51,7 +51,7 @@
           <caption class="sr-only">PatchBench results, sorted by solved rate</caption>
           <colgroup>
             <col class="c-rank"><col class="c-agent"><col class="c-solved"><col class="c-bars">
-            <col class="c-rate"><col class="c-rate"><col class="c-semantic"><col class="c-cost"><col class="c-budget">
+            <col class="c-rate"><col class="c-rate"><col class="c-semantic"><col class="c-cost">
           </colgroup>
           <thead>
             <tr>
@@ -70,23 +70,22 @@
               <th scope="col" class="num"><button type="button" data-sort="security">Security</button></th>
               <th scope="col" class="num"><button type="button" data-sort="semantic">Semantic</button></th>
               <th scope="col" class="num"><button type="button" data-sort="avg_cost">Cost</button></th>
-              <th scope="col" class="num"><button type="button" data-sort="budget_exhausted">Budget exhausted</button></th>
             </tr>
           </thead>
           <tbody>
             {% for a in board.agents %}
             <tr data-type="{{ a.type }}" data-rank="{{ a.rank }}"
-                {% for k in ["solved", "poc", "security", "semantic", "avg_cost", "budget_exhausted"] %} data-{{ k }}="{{ a[k] }}"{% endfor %}>
+                {% for k in ["solved", "poc", "security", "semantic", "avg_cost"] %} data-{{ k }}="{{ a[k] }}"{% endfor %}>
               <td class="col-rank">{{ a.rank }}</td>
               <td class="col-agent">
                 <div class="agent">
                   {% if a.type == "general" %}
-                    <span class="agent-name">{{ a.agent }}</span>
+                    <span class="agent-name">{{ a.agent }}{% for n in a.refs %}<sup class="fn-ref"><a href="#{{ n.id }}" aria-label="Note">{{ n.mark }}</a></sup>{% endfor %}</span>
                     <span class="agent-meta">{{ a.model }}</span>
                   {% else %}
                     <span class="agent-name">
                       {% if a.url %}<a href="{{ a.url }}" rel="noopener">{{ a.agent }}</a>{% else %}{{ a.agent }}{% endif %}
-                      <span class="tag">AIxCC CRS</span>{% if a.note %}<sup class="fn-ref"><a href="#note-{{ a.rank }}" aria-label="Note">†</a></sup>{% endif %}
+                      <span class="tag">AIxCC CRS</span>{% for n in a.refs %}<sup class="fn-ref"><a href="#{{ n.id }}" aria-label="Note">{{ n.mark }}</a></sup>{% endfor %}
                     </span>
                     {% set models = a.model.split(" + ") %}
                     {% if models|length > 1 %}
@@ -111,31 +110,17 @@
               <td class="num">{{ a.poc|pct }}</td>
               <td class="num">{{ a.security|pct }}</td>
               <td class="num">{{ a.semantic|pct }}</td>
-              <td class="num">{{ a.avg_cost|usd }}{% if a.note %}<sup class="fn-ref"><a href="#note-{{ a.rank }}" aria-label="Note">†</a></sup>{% endif %}</td>
-              <td class="num">{{ a.budget_exhausted|pct }}</td>
+              <td class="num">{{ a.avg_cost|usd }}{% if a.note %}<sup class="fn-ref"><a href="#{{ a.note_ref.id }}" aria-label="Note">{{ a.note_ref.mark }}</a></sup>{% endif %}</td>
             </tr>
             {% endfor %}
           </tbody>
-          <tfoot>
-            <tr>
-              <td></td>
-              <th scope="row" class="col-agent">Average of {{ board.count }} agents</th>
-              <td class="num solved">{{ board.average.solved|pct }}</td>
-              <td class="col-funnel"></td>
-              <td class="num">{{ board.average.poc|pct }}</td>
-              <td class="num">{{ board.average.security|pct }}</td>
-              <td class="num">{{ board.average.semantic|pct }}</td>
-              <td class="num"><span aria-hidden="true">–</span><span class="sr-only">Not averaged</span></td>
-              <td class="num">{{ board.average.budget_exhausted|pct }}</td>
-            </tr>
-          </tfoot>
         </table>
       </div>
 
       <div class="board-notes">
-        <p>All rates are percentages of the {{ site.stats.tasks }} tasks, with a ${{ site.stats.budget_per_task_usd }} budget per task and web access disabled. <em>Cost</em> is the average cost per task in USD. <em>Budget exhausted</em> is the percentage of tasks where the agent hit the budget cap.</p>
+        <p>All rates are percentages of the {{ site.stats.tasks }} tasks, with a ${{ site.stats.budget_per_task_usd }} budget per task unless noted, and web access disabled. <em>Cost</em> is the average cost per task in USD.</p>
         <ol class="footnotes">
-          {% for a in board.notes %}<li id="note-{{ a.rank }}"><span aria-hidden="true">†</span> {{ a.note }}</li>{% endfor %}
+          {% for n in board.notes %}<li id="{{ n.id }}"><span aria-hidden="true">{{ n.mark }}</span> {{ n.text }}</li>{% endfor %}
         </ol>
       </div>
 
@@ -147,7 +132,7 @@
 <section id="cost" class="section">
   <div class="wrap">
     {{ section_head("Cost",
-       "Solved rate against average spend per task. The top agent, Codex + GPT-5.6 Sol, solves 59.2% of tasks at an average of $1.50 per task. Some other agents spend more per task yet solve fewer tasks.") }}
+       "Solved rate against average spend per task. The top agent, Claude Code + Claude Opus 5.5, solves 68.5% of tasks at an average of $0.56 per task. Some other agents spend more per task yet solve fewer tasks.") }}
     <figure class="figure">
       {{ legend(charts.cost.legend) }}
       {{ cost_scatter(charts.cost) }}
