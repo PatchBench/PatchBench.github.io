@@ -1,4 +1,4 @@
-/* PatchBench: a technical-report layout. A serif display face, monospaced
+/* PatchBench: a technical-report layout. Public Sans throughout, monospaced
    figures, rounded cards, cool gray surfaces and one indigo accent.
    Chart colors (--funnel-*, --series-*) were checked for color-blind safety
    and contrast against --pb-panel in both themes. Re-check them if you
@@ -34,8 +34,7 @@
   --series-2: #eb6834;
   --series-3: #1baf7a;
 
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --serif-italic: "Fraunces", Georgia, "Times New Roman", serif;   /* hero subtitle only, slanted by the browser as before */
+  --heading: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius: 10px;
@@ -168,7 +167,7 @@ code, pre { font-family: var(--mono); font-variant-ligatures: none; }
 
 .wordmark {
   display: inline-flex; align-items: center; gap: 10px;
-  font: 600 21px/1 var(--serif); letter-spacing: -0.01em; text-decoration: none;
+  font: 600 21px/1 var(--heading); letter-spacing: -0.01em; text-decoration: none;
 }
 .wordmark:hover { color: var(--pb-text); }
 .wordmark-mark { width: 22px; height: 22px; }
@@ -209,13 +208,13 @@ code, pre { font-family: var(--mono); font-variant-ligatures: none; }
 
 .display {
   margin-top: 14px;
-  font: 600 clamp(44px, 6.2vw, 72px)/0.95 var(--serif);
+  font: 600 clamp(44px, 6.2vw, 72px)/0.95 var(--heading);
   letter-spacing: -0.02em;
 }
 
 .subtitle {
   margin-top: 14px;
-  font: italic 400 clamp(19px, 2vw, 23px)/1.3 var(--serif-italic);
+  font: 400 clamp(19px, 2vw, 23px)/1.3 var(--heading);
   color: var(--pb-text-2);
   text-wrap: balance;
 }
@@ -295,7 +294,7 @@ main > section:nth-of-type(even) { background: var(--pb-band); }
 .section-head:last-child { margin-bottom: 0; }
 .section-title {
   position: relative; padding-bottom: 16px;
-  font: 600 clamp(28px, 3vw, 34px)/1.15 var(--serif);
+  font: 600 clamp(28px, 3vw, 34px)/1.15 var(--heading);
   letter-spacing: -0.005em;
 }
 .section-title::after {
@@ -457,8 +456,8 @@ td.solved { font-size: 16px; font-weight: 600; color: var(--pb-text); }
 .finding { padding: 26px 28px 30px 0; border-bottom: 1px solid var(--pb-line); }
 .finding + .finding { padding-left: 28px; border-left: 1px solid var(--pb-line); }
 .finding:last-child { padding-right: 0; }
-.finding-num { display: block; margin-bottom: 12px; font: 500 30px/1 var(--serif); color: var(--pb-brand); }
-.finding h3 { font: 600 21px/1.25 var(--serif); letter-spacing: -0.01em; }
+.finding-num { display: block; margin-bottom: 12px; font: 500 30px/1 var(--heading); color: var(--pb-brand); }
+.finding h3 { font: 600 21px/1.25 var(--heading); letter-spacing: -0.01em; }
 .finding p { margin-top: 10px; color: var(--pb-text-2); }
 
 /* ---------------------------------------------------------------- citation */
@@ -474,7 +473,7 @@ td.solved { font-size: 16px; font-weight: 600; color: var(--pb-text); }
 .page-head { padding: 72px 0 64px; }
 .page-title {
   margin-top: 14px; max-width: 30ch;
-  font: 600 clamp(30px, 4.2vw, 46px)/1.08 var(--serif);
+  font: 600 clamp(30px, 4.2vw, 46px)/1.08 var(--heading);
   letter-spacing: -0.01em;
 }
 .page-head .lede { max-width: 70ch; }
@@ -485,7 +484,7 @@ td.solved { font-size: 16px; font-weight: 600; color: var(--pb-text); }
   padding: 26px 28px; background: var(--pb-panel);
   border: 1px solid var(--pb-line); border-radius: var(--radius);
 }
-.panel h3 { font: 600 20px/1.3 var(--serif); letter-spacing: -0.01em; }
+.panel h3 { font: 600 20px/1.3 var(--heading); letter-spacing: -0.01em; }
 .panel p { margin-top: 10px; color: var(--pb-text-2); }
 .panel .panel-figure { margin: 0 0 8px; font: 600 44px/1 var(--sans); letter-spacing: -0.02em; color: var(--pb-brand); }
 .panel .panel-kicker { margin: 0 0 8px; font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--pb-brand); }
@@ -506,7 +505,7 @@ td.solved { font-size: 16px; font-weight: 600; color: var(--pb-text); }
   border: 1px solid var(--pb-brand); border-radius: 50%;
   font: 600 13px var(--mono); color: var(--pb-brand);
 }
-.step h3 { font: 600 18px/1.3 var(--serif); }
+.step h3 { font: 600 18px/1.3 var(--heading); }
 .step p { margin-top: 8px; font-size: 15px; color: var(--pb-text-2); }
 
 .compare-table tbody th { font-weight: 600; }
@@ -532,7 +531,7 @@ p code, h3 code { font-size: 0.9em; color: var(--pb-text); }
   border: 1px solid var(--pb-line); border-radius: var(--radius);
 }
 .contrib-card-wide { grid-column: 1 / -1; }
-.contrib-title { position: relative; padding-bottom: 12px; font: 600 24px/1.2 var(--serif); letter-spacing: -0.01em; }
+.contrib-title { position: relative; padding-bottom: 12px; font: 600 24px/1.2 var(--heading); letter-spacing: -0.01em; }
 .contrib-title::after { content: ""; position: absolute; left: 0; bottom: 0; width: 40px; height: 3px; border-radius: 2px; background: var(--pb-brand); }
 .contrib-card > p { margin-top: 14px; color: var(--pb-text-2); }
 .contrib-card-wide > p { max-width: 90ch; }
@@ -549,7 +548,7 @@ p code, h3 code { font-size: 0.9em; color: var(--pb-text); }
 /* ---------------------------------------------------------------- colophon */
 .colophon { padding: 32px 0 48px; border-top: 1px solid var(--pb-line); font-size: 13.5px; color: var(--pb-text-3); }
 .colophon-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
-.colophon strong { color: var(--pb-text); font-family: var(--serif); font-size: 15px; }
+.colophon strong { color: var(--pb-text); font-family: var(--heading); font-size: 15px; }
 
 /* -------------------------------------------------------------- responsive */
 @media (max-width: 960px) {
