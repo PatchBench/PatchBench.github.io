@@ -71,10 +71,12 @@ example:
       - [ctx, "    pop_n(n);"]
 
 bibtex: |-
-  @misc{shen2026PatchBench,
-    title = {{{PatchBench}}: Evaluating {{AI}} Agents for Vulnerability Patching},
-    author = {Shen, Chihao and Li, Jiacheng and Mahajan, Aastha and Tian, Jeffery Siyuan and Kwon, Yonghwi and Chen, Yizheng},
-    year = 2026,
-    number = {arXiv:2609.04075},
-    eprint = {2609.04075}
+  @misc{shen2026patchbenchevaluatingaiagents,
+    title={PatchBench: Evaluating AI Agents for Vulnerability Patching}, 
+    author={Chihao Shen and Jiacheng Li and Aastha Mahajan and Jeffery Siyuan Tian and Yonghwi Kwon and Yizheng Chen},
+    year={2026},
+    eprint={2609.04075},
+    archivePrefix={arXiv},
+    primaryClass={cs.CR},
+    url={https://arxiv.org/abs/2609.04075}, 
   }
